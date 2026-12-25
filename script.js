@@ -1,29 +1,4 @@
 // ========================================
-// Helper: Generate crisp local SVG banners
-// (so card images always load offline)
-// ========================================
-function createBanner(title, subtitle, colorStart, colorEnd, accentColor) {
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
-      <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${colorStart}" />
-          <stop offset="100%" stop-color="${colorEnd}" />
-        </linearGradient>
-      </defs>
-      <rect width="640" height="360" fill="url(#bg)" />
-      <circle cx="560" cy="70" r="110" fill="${accentColor}" opacity="0.22" />
-      <circle cx="90" cy="310" r="140" fill="#ffffff" opacity="0.08" />
-      <rect x="44" y="218" width="64" height="6" rx="3" fill="${accentColor}" />
-      <text x="44" y="262" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="34" font-weight="700">${title}</text>
-      <text x="44" y="298" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="20" font-weight="500">${subtitle}</text>
-    </svg>
-  `.trim();
-
-  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-}
-
-// ========================================
 // Sample Campus Event Data
 // ========================================
 const events = [
@@ -45,13 +20,7 @@ const events = [
     location: "Open Air Amphitheatre",
     description:
       "An evening of live student bands, acoustic sets, and dance performances under the stars.",
-    image: createBanner(
-      "Rhythm & Lights",
-      "Live Music & Dance Night",
-      "#3b0764",
-      "#a21caf",
-      "#f0abfc"
-    ),
+    image: "assets/music-night.jpg",
   },
   {
     id: "workshop-web-dev",
@@ -71,13 +40,7 @@ const events = [
     location: "Main Auditorium",
     description:
       "Watch line-following bots, mini-drones, and smart sensors built by campus engineering clubs.",
-    image: createBanner(
-      "Robotics Expo",
-      "Live Bot Demos & Challenges",
-      "#1e1b4b",
-      "#6d28d9",
-      "#c4b5fd"
-    ),
+    image: "assets/robotics.jpg",
   },
   {
     id: "cultural-art-fest",
@@ -87,13 +50,7 @@ const events = [
     location: "Student Activity Center",
     description:
       "Showcase your paintings, photography, and handmade crafts, or join our live mural wall.",
-    image: createBanner(
-      "Canvas & Craft",
-      "Student Art Exhibition",
-      "#2e1065",
-      "#9333ea",
-      "#e9d5ff"
-    ),
+    image: "assets/art-fest.svg",
   },
   {
     id: "workshop-ui-ux",
