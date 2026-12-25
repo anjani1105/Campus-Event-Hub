@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Event Hub</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Site Header & Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#home" class="brand">
+          <span class="brand-mark" aria-hidden="true">CEH</span>
+          <span class="brand-name">Campus Event Hub</span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          &#9776;
+        </button>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <ul class="nav-list">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#events" class="nav-link">Events</a></li>
+            <li>
+              <a href="#events" class="nav-link" id="my-registrations-link">
+                My Registrations
+                <span class="badge-count" id="registered-count">0</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="home" class="hero">
+        <div class="container hero-inner">
+          <p class="hero-eyebrow">Discover &bull; Connect &bull; Participate</p>
+          <h1>Explore Campus Events</h1>
+          <p class="hero-subtitle">
+            Find upcoming technical fests, cultural nights, and hands-on
+            workshops happening across campus. Search, filter by category, and
+            register in seconds.
+          </p>
+          <a href="#events" class="btn btn-primary">Browse Events</a>
+        </div>
+      </section>
+
+      <!-- Events Section: Search, Filters & Cards Grid -->
+      <section id="events" class="events-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Upcoming Events</h2>
+            <p class="results-summary" id="results-summary">
+              Showing all upcoming campus events
+            </p>
+          </div>
+
+          <!-- Search and Category Filter Controls -->
+          <div class="controls-bar">
+            <div class="search-box">
+              <label for="search-input" class="visually-hidden">
+                Search events
+              </label>
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Search by event name, description, or date..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div
+              class="filter-buttons"
+              role="group"
+              aria-label="Filter events by category"
+            >
+              <button
+                type="button"
+                class="filter-btn active"
+                data-category="all"
+                aria-pressed="true"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-category="Technical"
+                aria-pressed="false"
+              >
+                Technical
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-category="Cultural"
+                aria-pressed="false"
+              >
+                Cultural
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-category="Workshop"
+                aria-pressed="false"
+              >
+                Workshop
+              </button>
+            </div>
+          </div>
+
+          <!-- Event Cards will be inserted here by script.js -->
+          <div id="events-grid" class="events-grid" aria-live="polite"></div>
+
+          <!-- Empty State (shown when search/filter finds no matches) -->
+          <div id="empty-state" class="empty-state" hidden>
+            <p>No events matched your search or selected category.</p>
+            <button type="button" id="reset-filters-btn" class="btn btn-secondary">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Registration Modal (hidden until user clicks Register on a card) -->
+    <div
+      id="registration-modal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-event-title"
+      hidden
+    >
+      <div class="modal-card">
+        <button
+          type="button"
+          class="modal-close"
+          id="modal-close-btn"
+          aria-label="Close registration form"
+        >
+          &times;
+        </button>
+
+        <p class="modal-label">Event Registration</p>
+        <h3 id="modal-event-title">Event Title</h3>
+        <p id="modal-event-meta" class="modal-meta">Event Date &bull; Category</p>
+
+        <form id="registration-form" novalidate>
+          <div class="form-group">
+            <label for="student-name">Full Name</label>
+            <input
+              type="text"
+              id="student-name"
+              name="studentName"
+              placeholder="e.g., Priya Sharma"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="student-email">College Email</label>
+            <input
+              type="email"
+              id="student-email"
+              name="studentEmail"
+              placeholder="e.g., priya@campus.edu"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="student-id">Student ID / Roll No.</label>
+            <input
+              type="text"
+              id="student-id"
+              name="studentId"
+              placeholder="e.g., CS2026-042"
+              required
+            />
+          </div>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="modal-cancel-btn">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">
+              Confirm Registration
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Confirmation Toast (hidden until a registration succeeds) -->
+    <div
+      id="toast"
+      class="toast"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2026 Campus Event Hub. Built for students, by students.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
